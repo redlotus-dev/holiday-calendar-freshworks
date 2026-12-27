@@ -1,0 +1,181 @@
+{
+  "fsWorkspaces": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= current_host.endpoint_urls.freshservice %>",
+      "path": "/api/v2/workspaces",
+      "headers": {
+        "Authorization": "Basic <%= encode(iparam.freshservice_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 2,
+      "retryDelay": 1500
+    }
+  },
+  "fsBusinessHours": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= current_host.endpoint_urls.freshservice %>",
+      "path": "/api/v2/business_hours",
+      "headers": {
+        "Authorization": "Basic <%= encode(iparam.freshservice_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 2,
+      "retryDelay": 1500
+    }
+  },
+  "fsWorkspaceHours": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= current_host.endpoint_urls.freshservice %>",
+      "path": "/api/v2/business_hours",
+      "headers": {
+        "Authorization": "Basic <%= encode(iparam.freshservice_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      },
+      "query": {
+        "workspace_id": "<%= context.workspace_id %>"
+      }
+    },
+    "options": {
+      "maxAttempts": 2,
+      "retryDelay": 1500
+    }
+  },
+  "installCheckKey": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= context.subdomain %>.freshservice.com",
+      "path": "/api/v2/business_hours",
+      "headers": {
+        "Authorization": "Basic <%= encode(context.freshservice_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 1
+    }
+  },
+  "fdBusinessHours": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= current_host.endpoint_urls.freshdesk %>",
+      "path": "/api/v2/business_hours",
+      "headers": {
+        "Authorization": "Basic <%= encode(iparam.freshdesk_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      },
+      "query": {
+        "page": "<%= context.page %>",
+        "per_page": "100"
+      }
+    },
+    "options": {
+      "maxAttempts": 2,
+      "retryDelay": 1500
+    }
+  },
+  "fdCalendar": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= current_host.endpoint_urls.freshdesk %>",
+      "path": "/api/v2/admin/business_calendars/<%= context.calendar_id %>",
+      "headers": {
+        "Authorization": "Basic <%= encode(iparam.freshdesk_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 2,
+      "retryDelay": 1500
+    }
+  },
+  "fdSaveCalendar": {
+    "schema": {
+      "method": "PUT",
+      "protocol": "https",
+      "host": "<%= current_host.endpoint_urls.freshdesk %>",
+      "path": "/api/v2/admin/business_calendars/<%= context.calendar_id %>",
+      "headers": {
+        "Authorization": "Basic <%= encode(iparam.freshdesk_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 2,
+      "retryDelay": 1500
+    }
+  },
+  "installCheckFreshdesk": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= context.subdomain %>.freshdesk.com",
+      "path": "/api/v2/business_hours",
+      "headers": {
+        "Authorization": "Basic <%= encode(context.freshdesk_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 1
+    }
+  },
+  "installCheckUpdate": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= context.subdomain %>.freshservice.com",
+      "path": "/admin/business_calendars.json",
+      "headers": {
+        "Authorization": "Basic <%= encode(context.freshservice_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 1
+    }
+  },
+  "fsHoursRecord": {
+    "schema": {
+      "method": "GET",
+      "protocol": "https",
+      "host": "<%= current_host.endpoint_urls.freshservice %>",
+      "path": "/api/v2/business_hours/<%= context.hours_id %>",
+      "headers": {
+        "Authorization": "Basic <%= encode(iparam.freshservice_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 2,
+      "retryDelay": 1500
+    }
+  },
+  "fsSaveHours": {
+    "schema": {
+      "method": "PUT",
+      "protocol": "https",
+      "host": "<%= current_host.endpoint_urls.freshservice %>",
+      "path": "/ws/<%= context.workspace_id %>/admin/business_calendars/<%= context.hours_id %>.json",
+      "headers": {
+        "Authorization": "Basic <%= encode(iparam.freshservice_api_key + ':X') %>",
+        "Content-Type": "application/json"
+      }
+    },
+    "options": {
+      "maxAttempts": 1
+    }
+  }
+}

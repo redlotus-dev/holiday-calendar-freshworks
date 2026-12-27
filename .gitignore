@@ -1,0 +1,10 @@
+.fdk/
+coverage/
+.report.json
+dist/
+log/
+config/oauth_config.json
+config/iparam_test_data.json
+node_modules/
+.DS_Store
+.claude/

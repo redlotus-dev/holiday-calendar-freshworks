@@ -1,0 +1,148 @@
+/* Palette mirrors Crayons so the page sits naturally inside the product. */
+:root {
+  --hc-text: #12344d;
+  --hc-muted: #576c7d;
+  --hc-border: #cfd7df;
+  --hc-surface: #ffffff;
+  --hc-canvas: #f5f7f9;
+  --hc-hover: #e5ebf0;
+  --hc-primary: #2c5cc5;
+  --hc-holiday: #c82124;
+  --hc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* An author display rule outranks the browser's own [hidden] rule. */
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+
+/* Freshservice gives the page a frame with no scroll bar, so the body scrolls itself. */
+html { overflow: hidden; }
+body { height: 100vh; overflow-y: auto; margin: 0; font: 14px/1.5 var(--hc-font); color: var(--hc-text); background: var(--hc-canvas); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1 { font-size: 20px; margin-bottom: 14px; }
+h2 { font-size: 16px; margin-bottom: 6px; }
+h3 { font-size: 14px; margin: 12px 0 2px; }
+ul { list-style: none; }
+
+.hc-app { max-width: 1120px; margin: 0 auto; padding: 20px 24px 48px; }
+.hc-muted { color: var(--hc-muted); }
+.hc-boot { padding: 48px; text-align: center; color: var(--hc-muted); }
+.hc-notice { position: sticky; top: 12px; z-index: 7; border: 1px solid var(--hc-holiday); background: #ffecf0; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
+#shell[aria-busy="true"] .hc-calendar, #shell[aria-busy="true"] .hc-body { opacity: 0.5; }
+
+label > span:first-child { display: block; font-size: 12px; color: var(--hc-muted); margin-bottom: 3px; }
+select, input[type="text"] {
+  width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid var(--hc-border); border-radius: 6px;
+  font: inherit; color: inherit; background: var(--hc-surface);
+}
+.hc-button {
+  min-height: 36px; padding: 6px 14px; border: 1px solid var(--hc-border); border-radius: 6px;
+  background: var(--hc-surface); color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+}
+.hc-button:hover:not(:disabled) { background: var(--hc-hover); }
+.hc-button:disabled { opacity: 0.5; cursor: default; }
+.hc-primary, .hc-primary:hover:not(:disabled) { background: var(--hc-primary); border-color: var(--hc-primary); color: #fff; }
+.hc-link { border: 0; background: none; padding: 4px; color: #9fc3ff; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--hc-primary); outline-offset: 1px; }
+
+.hc-pick { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.hc-pick label { flex: 1 1 200px; max-width: 320px; }
+.hc-pick .hc-year { flex: 0 0 100px; }
+.hc-stats { margin: 14px 0 2px; font-size: 16px; font-weight: 600; }
+
+.hc-calendar { position: relative; margin-top: 16px; }
+.hc-months {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px;
+  padding: 20px; background: var(--hc-surface); border: 1px solid var(--hc-border); border-radius: 8px;
+}
+.hc-month-name { font-weight: 600; margin-bottom: 4px; }
+.hc-month-name::first-letter, .hc-day-head strong::first-letter { text-transform: uppercase; }
+.hc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.hc-grid i { font-style: normal; font-size: 11px; line-height: 22px; color: var(--hc-muted); }
+.hc-grid button { min-height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.hc-grid button:hover { background: var(--hc-hover); }
+.hc-grid button:disabled { background: none; cursor: default; }
+.hc-grid .weekend { color: var(--hc-muted); }
+.hc-grid .on, .hc-grid .on:hover { background: var(--hc-holiday); color: #fff; font-weight: 600; }
+.hc-grid .on:hover { background: #a81a1d; }
+.hc-grid .off { box-shadow: inset 0 0 0 1.5px var(--hc-holiday); }
+.hc-grid .picked { outline: 2px solid var(--hc-text); outline-offset: 1px; }
+
+.hc-turn { display: none; }
+
+.hc-day {
+  position: absolute; z-index: 5; width: min(320px, 100%); padding: 14px 16px 16px;
+  background: var(--hc-surface); border: 1px solid var(--hc-border); border-radius: 8px; box-shadow: 0 10px 32px rgba(18, 52, 77, 0.25);
+}
+.hc-day-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.hc-x { width: 32px; height: 32px; margin: -4px -8px -4px 0; border: 0; border-radius: 6px; background: none; color: var(--hc-muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.hc-x:hover { background: var(--hc-hover); }
+.hc-day-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hc-day-line + .hc-day-line { margin-top: 8px; }
+.hc-day-form { display: flex; align-items: flex-end; gap: 8px; }
+.hc-day-form label { flex: 1; }
+
+.hc-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--hc-muted); }
+.hc-legend .on, .hc-legend .off { width: 14px; height: 14px; border-radius: 3px; background: var(--hc-holiday); }
+.hc-legend .off { background: none; box-shadow: inset 0 0 0 1.5px var(--hc-holiday); }
+.hc-key { margin-right: 12px; }
+
+/* Rides at the edge of the window, so Undo is in sight whatever was clicked, above or below it. */
+.hc-said {
+  position: sticky; top: 12px; bottom: 16px; z-index: 6; width: fit-content; max-width: 100%; min-height: 44px;
+  margin: 8px auto 0; padding: 10px 18px; border-radius: 8px; background: var(--hc-text); color: #fff; box-shadow: 0 6px 20px rgba(18, 52, 77, 0.3);
+}
+.hc-said:empty { visibility: hidden; }
+
+.hc-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 12px; }
+.hc-list, .hc-card { background: var(--hc-surface); border: 1px solid var(--hc-border); border-radius: 8px; }
+.hc-list { padding: 4px 18px; }
+.hc-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--hc-hover); }
+.hc-list li:last-child { border-bottom: 0; }
+.hc-list li.off { color: var(--hc-muted); }
+.hc-list label { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.hc-list input { flex: none; width: 18px; height: 18px; accent-color: var(--hc-holiday); }
+.hc-list .hc-when { flex: 0 0 84px; white-space: nowrap; font-size: inherit; color: inherit; margin: 0; }
+.hc-when b, .hc-when span, .hc-name > * { display: block; }
+.hc-when span, .hc-name bdi, .hc-tags { font-size: 12px; color: var(--hc-muted); }
+.hc-tags { text-align: right; }
+.hc-card { padding: 16px 18px; margin-bottom: 16px; }
+.hc-card .hc-button { margin-top: 12px; }
+.hc-card label { display: block; margin: 8px 0; }
+#hours-where, .hc-dates + .hc-muted, #swap-lists + .hc-muted { margin-top: 12px; font-size: 12px; }
+.hc-choice { display: flex !important; gap: 10px; align-items: baseline; margin: 0 !important; padding: 3px 0; cursor: pointer; }
+.hc-choice input { flex: none; width: 16px; height: 16px; accent-color: var(--hc-primary); }
+.hc-choice > span:first-child, .hc-choice > span { font-size: inherit; color: inherit; margin: 0; }
+.hc-teams { margin: 10px 0; padding: 0; border: 0; }
+.hc-teams legend { padding: 0; font-size: 12px; color: var(--hc-muted); }
+#teams-list { max-height: 240px; overflow: auto; }
+#hours-early, #import-result:not(:empty) { margin-top: 12px; }
+.hc-scroll { max-height: 240px; overflow: auto; }
+#import-lists .hc-muted { margin-top: 6px; font-size: 12px; }
+#import-add:not([hidden]) + #import-cancel { margin-left: 8px; }
+#hours-said:not(:empty) { margin-top: 12px; font-weight: 600; }
+#hours-said .hc-link { color: var(--hc-primary); }
+.hc-actions { display: flex; flex-direction: column; align-items: flex-start; }
+
+@media (max-width: 1000px) { .hc-months { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .hc-months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hc-body { grid-template-columns: minmax(0, 1fr); }
+}
+/* Narrow: one month at a time, swiped sideways, so each day is finger-sized. */
+@media (max-width: 520px) {
+  .hc-app { padding: 16px 14px 40px; }
+  .hc-months { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 10px; }
+  .hc-month { flex: 0 0 92%; scroll-snap-align: start; }
+  .hc-months { scroll-padding-left: 10px; }
+  .hc-month-name { line-height: 44px; margin: 0; }
+  .hc-turn { display: flex; position: absolute; top: 14px; right: 8px; background: var(--hc-surface); }
+  .hc-turn button { width: 48px; height: 44px; border: 0; border-radius: 6px; background: none; color: var(--hc-primary); font-size: 28px; line-height: 1; cursor: pointer; }
+  .hc-grid { gap: 2px 0; font-size: 15px; }
+  .hc-grid button, .hc-button, select, input[type="text"] { min-height: 44px; }
+  .hc-list li { flex-wrap: wrap; gap: 0; }
+  .hc-list label { flex: 1 1 100%; }
+  .hc-tags { padding: 0 0 8px 30px; text-align: left; }
+  .hc-tags:empty { display: none; }
+  .hc-choice { min-height: 44px; align-items: center; }
+}

@@ -1,0 +1,45 @@
+{
+  "freshdesk_api_key": {
+    "display_name": "Freshdesk API key (optional)",
+    "description": "Only for Freshdesk. With the key of an admin, the app compares the calendar with the holidays in your business hours and can update them.",
+    "type": "text",
+    "required": false,
+    "secure": true,
+    "events": [
+      {
+        "change": "freshdeskKeyChange"
+      }
+    ]
+  },
+  "freshservice_api_key": {
+    "display_name": "Freshservice API key (optional)",
+    "description": "Only for Freshservice. With the key of an admin, the app compares the calendar with the holidays in your business hours and can update them.",
+    "type": "text",
+    "required": false,
+    "secure": true,
+    "events": [
+      {
+        "change": "freshserviceKeyChange"
+      }
+    ]
+  },
+  "editor_emails": {
+    "display_name": "Who can change the calendar (optional)",
+    "description": "E-mail addresses separated by commas. Everybody else can look but not change. Leave it empty to let every user of the app change it.",
+    "type": "paragraph",
+    "required": false
+  },
+  "app_language": {
+    "display_name": "App language",
+    "description": "Automatic follows each person's own language and falls back to English.",
+    "type": "dropdown",
+    "required": false,
+    "options": [
+      "Automatic (follow the person)",
+      "English",
+      "Português (Brasil)",
+      "Español"
+    ],
+    "default_value": "Automatic (follow the person)"
+  }
+}

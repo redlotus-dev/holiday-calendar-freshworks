@@ -1,0 +1,46 @@
+BEFORE YOU START
+
+You need admin access to Freshdesk or Freshservice.
+
+To let the app update your business hours in Freshdesk or Freshservice, you also need the API key of an admin:
+- Freshdesk: Profile settings > View API key
+- Freshservice: Profile settings > API key
+In Freshservice, that admin needs access to every workspace you want to keep up to date.
+
+Without a key, the calendar and the downloads still work.
+
+
+1. INSTALL
+
+1. Click Install.
+2. Paste the API key. The page checks it straight away and tells you if it was refused. It is stored encrypted and never sent to the browser.
+3. Under "Who can change the calendar", type the e-mail addresses of the people who may change it, separated by commas. The others can look but not change. Empty means everybody.
+4. Choose the app language, or leave it on automatic.
+5. Click Install.
+
+
+2. SET UP THE CALENDAR
+
+1. Open Holiday Calendar from the Apps icon in the left navigation bar.
+2. Choose the country, the state and the year, then click "Open here for the whole team".
+3. Click a day to add a holiday, or to tick or remove one. Everybody who opens the app sees the change.
+4. To add many days at once, click "Download the template" under the calendar, fill it in, save it as CSV and click "Choose the CSV file". You check the list before it is added.
+
+
+3. UPDATE THE BUSINESS HOURS
+
+1. Under the calendar, tick the business hours that follow it.
+2. Check the dates to take out and to put in. Untick what you want to leave alone.
+3. Click Update. Undo puts the previous lists back while the page is open.
+
+Freshdesk and Freshservice keep the day and the month, not the year. Next year's dates start to count as soon as you update, so do it at the turn of the year.
+
+
+UNINSTALLING
+
+Removing the app does not change your business hours. The dates already saved there stay.
+
+
+HELP
+
+Write to info@redlotus.com.br.

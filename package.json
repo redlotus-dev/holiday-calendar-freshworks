@@ -1,0 +1,17 @@
+{
+  "name": "holiday-calendar-freshworks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Holiday Calendar by Red Lotus: a shared holiday calendar for Freshdesk and Freshservice.",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --coverage",
+    "fdk-unit-test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.0.3",
+    "jsdom": "^30.1.2",
+    "vitest": "^5.0.3"
+  }
+}

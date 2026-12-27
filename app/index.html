@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Holiday Calendar</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <script src="{{{appclient}}}"></script>
+    <script defer src="scripts/lib/i18n.js"></script>
+    <script defer src="scripts/lib/dom.js"></script>
+    <script defer src="scripts/lib/errors.js"></script>
+    <script defer src="scripts/lib/settings.js"></script>
+    <script defer src="scripts/lib/session.js"></script>
+    <script defer src="scripts/lib/product.js"></script>
+    <script defer src="scripts/lib/holidays.js"></script>
+    <script defer src="scripts/lib/files.js"></script>
+    <script defer src="scripts/lib/imports.js"></script>
+    <script defer src="scripts/lib/compare.js"></script>
+    <script defer src="scripts/lib/storage.js"></script>
+    <script defer src="scripts/lib/updates.js"></script>
+    <script defer src="scripts/lib/freshdesk.js"></script>
+    <script defer src="scripts/lib/freshservice.js"></script>
+    <script defer src="scripts/views/calendar.js"></script>
+    <script defer src="scripts/views/list.js"></script>
+    <script defer src="scripts/views/helpdesk.js"></script>
+    <script defer src="scripts/views/importer.js"></script>
+    <script defer src="scripts/fullpage.js"></script>
+  </head>
+  <body>
+    <main class="hc-app">
+      <h1 data-i18n="app.title">Holiday Calendar</h1>
+      <div id="notice" class="hc-notice" role="alert" hidden></div>
+      <div id="boot" class="hc-boot" data-i18n="status.loading">Loading…</div>
+
+      <div id="shell" hidden>
+        <div class="hc-pick">
+          <label><span data-i18n="pick.country">Country</span><select id="country"></select></label>
+          <label id="region-field"><span data-i18n="pick.region">State or province</span><select id="region"></select></label>
+          <label class="hc-year"><span data-i18n="pick.year">Year</span><select id="year"></select></label>
+          <button type="button" id="make-home" class="hc-button" data-i18n="pick.home" hidden>Open here for the whole team</button>
+        </div>
+        <p id="stats" class="hc-stats"></p>
+
+        <p id="hint" class="hc-muted"></p>
+        <div id="calendar" class="hc-calendar">
+          <div id="months" class="hc-months"></div>
+          <div id="turn" class="hc-turn"><button type="button" data-step="-1" aria-label="Previous month" data-i18n-aria-label="turn.previous">‹</button><button type="button" data-step="1" aria-label="Next month" data-i18n-aria-label="turn.next">›</button></div>
+          <div id="day" class="hc-day" role="dialog" hidden></div>
+        </div>
+        <p class="hc-legend"><span class="on"></span><span class="hc-key" data-i18n="legend.on">ticked</span><span class="off"></span><span class="hc-key" data-i18n="legend.off">holiday, not ticked</span></p>
+        <p id="said" class="hc-said" role="status"></p>
+
+        <div class="hc-body">
+          <ul id="list" class="hc-list"></ul>
+          <div>
+            <section id="hours" class="hc-card" hidden>
+              <h2 id="hours-title"></h2>
+              <fieldset id="teams" class="hc-teams" hidden>
+                <legend data-i18n="teams.title">Business hours that follow this calendar</legend>
+                <label class="hc-choice"><input type="checkbox" id="teams-all" /><span data-i18n="teams.all">All</span></label>
+                <ul id="teams-list"></ul>
+              </fieldset>
+              <p id="hours-result" role="status"></p>
+              <div id="hours-lists"></div>
+              <p id="hours-early" class="hc-muted" hidden></p>
+              <button type="button" id="hours-save" class="hc-button hc-primary" hidden></button>
+              <p id="hours-said" role="status"></p>
+              <p id="hours-where" class="hc-muted"></p>
+              <button type="button" id="hours-again" class="hc-button" data-i18n="hours.again">Read again</button>
+            </section>
+            <section id="swap" class="hc-card" hidden>
+              <h2 data-i18n="swap.title">Update Freshdesk</h2>
+              <p id="swap-intro"></p>
+              <div id="swap-lists"></div>
+              <p id="swap-where" class="hc-muted"></p>
+            </section>
+            <section id="import" class="hc-card" hidden>
+              <h2 data-i18n="import.title">Import your own holidays</h2>
+              <p class="hc-muted" data-i18n="import.note">Fill in the template, one day per line, and save it as CSV. You check the list before it is added.</p>
+              <div class="hc-actions">
+                <button type="button" id="import-template" class="hc-button" data-i18n="import.template">Download the template</button>
+                <button type="button" id="import-choose" class="hc-button" data-i18n="import.choose">Choose the CSV file</button>
+                <input type="file" id="import-file" accept=".csv,text/csv" tabindex="-1" aria-hidden="true" hidden />
+              </div>
+              <p id="import-result" role="status"></p>
+              <label id="import-order" hidden><span data-i18n="import.order">The dates in this file start with</span><select id="import-first"><option value="day" data-i18n="import.dayFirst">the day: 3/4 is April 3</option><option value="month" data-i18n="import.monthFirst">the month: 3/4 is March 4</option></select></label>
+              <div id="import-lists"></div>
+              <button type="button" id="import-add" class="hc-button hc-primary" data-i18n="import.add" hidden>Add to the calendar</button>
+              <button type="button" id="import-cancel" class="hc-button" data-i18n="import.cancel" hidden>Cancel</button>
+            </section>
+            <section class="hc-card">
+              <h2 data-i18n="files.title">Take it to your calendar</h2>
+              <p class="hc-muted" data-i18n="files.note">Only the ticked days go.</p>
+              <div class="hc-actions">
+                <button type="button" id="ics" class="hc-button" data-i18n="files.ics">Download for Google Calendar or Outlook</button>
+                <button type="button" id="csv" class="hc-button" data-i18n="files.csv">Download spreadsheet</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
