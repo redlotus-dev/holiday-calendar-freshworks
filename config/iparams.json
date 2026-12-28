@@ -25,7 +25,7 @@
   },
   "editor_emails": {
     "display_name": "Who can change the calendar (optional)",
-    "description": "E-mail addresses separated by commas. Everybody else can look but not change. Leave it empty to let every user of the app change it.",
+    "description": "E-mail addresses separated by commas. Everybody else can look but not change. Leave it empty to let every user of the app change it. This hides the buttons, it is not a security barrier: install the app only for people you trust with your business hours.",
     "type": "paragraph",
     "required": false
   },

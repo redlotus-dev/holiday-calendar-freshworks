@@ -87,8 +87,11 @@ The section under the calendar depends on the product:
 
 ## Install
 
-The app is not on the Freshworks Marketplace. You add it to your own account as
-a custom app:
+From the Freshworks Marketplace, once the listing is live: in Freshdesk or
+Freshservice, go to Admin > Apps, search for Holiday Calendar and click Install.
+It is free, and new versions reach you there.
+
+Or add it to your own account as a custom app:
 
 1. [Download the zip](https://github.com/redlotus-dev/holiday-calendar-freshworks/releases/latest/download/holiday-calendar-freshworks.zip). Do not unpack it.
 2. In your Freshdesk or Freshservice, open the developer portal,
