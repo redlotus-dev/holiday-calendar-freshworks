@@ -3,10 +3,11 @@
 - [x] `npm test`, `fdk validate` at 0/0/0
 - [x] Zip built with `scripts/pack.sh`, without `-s`, so both coverage gates ran
 - [x] Icon 500x500, screenshots 1600x1000, English video of 58 seconds, public
-- [ ] Privacy and terms pages live and answering 200
-- [ ] Public app created in the portal as Free, for Freshdesk and Freshservice
-- [ ] Every tab filled from `listing.md`, saved, and read again after a reload
-- [ ] Reviewer note pasted
+- [x] Privacy and terms pages live and answering 200
+- [x] Public app created in the portal as Free, for Freshdesk and Freshservice
+      (app 541385, Draft, 2026-12-28)
+- [x] Every tab filled from `listing.md`, saved, and read again after a reload
+- [ ] Reviewer note pasted (no field for it in the tabs: paste it when submitting)
 - [ ] Submitted for review
 
 Not tested yet, see `TESTING.md`: a second Freshservice workspace, importing the

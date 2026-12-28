@@ -46,7 +46,8 @@ the import and the downloads still work.
 Freshservice. Nothing is sent to Red Lotus or to any third party. The app is free,
 in English, Portuguese and Spanish.
 
-Categories: Productivity, Utility & Workflows > Utility Tools; Ticketing & Automation.
+Categories: Productivity, Utility & Workflows > Utility Tools; Ticketing & Automation >
+SLA & Escalation Management.
 
 ## Media and installation
 
@@ -56,12 +57,13 @@ Categories: Productivity, Utility & Workflows > Utility Tools; Ticketing & Autom
     `common-3-list-and-downloads.png`, `common-4-import-a-list.png`
   - support_ticket: `freshdesk-1-dates-to-fix.png`, `freshdesk-2-updated.png`
   - service_ticket: `freshservice-1-dates-to-fix.png`, `freshservice-2-updated.png`
-- Video link and Specification/Demo video (0:58, 16:9): https://youtu.be/rQq-syBIvOE
+- Video link and Specification/Demo video (0:58, 16:9): https://youtu.be/udFZDn4k5aM
 - Installation instructions: paste `installation-instructions.txt`
 
 ## Support
 
 - Support email: info@redlotus.com.br
+- Alternate email: the same one as in the other Red Lotus listings
 - Support URL: https://redlotus.com.br/en/contact
 - Privacy policy: https://redlotus.com.br/en/solutions/holiday-calendar-privacy
 - Terms of use: https://redlotus.com.br/en/solutions/holiday-calendar-terms
@@ -80,12 +82,17 @@ Match the privacy policy. Each answer box holds 500 characters.
   installation setting kept by Freshworks. The app's storage holds the default
   place, the ticked days, and the dates and names of added holidays. It does not
   record who changed what.
+  - Countries: Australia, Germany, India, United Arab Emirates, United States
+    (Freshworks' hosting regions; Germany stands for the EEA)
+  - Purpose: to keep the team's shared calendar and to know who is offered the
+    buttons that change it.
 - Shared with third parties: No
 - Transfers data out of the EEA: No (Red Lotus receives no data)
 - Export: No end-user data. The holidays can be downloaded as .ics and .csv.
 - Logs contain end-user data: No. The app logs nothing.
 - Data deleted on uninstall: Yes, the app's storage and settings. Holidays
   already saved in the business hours are the customer's data and stay.
+- Custom retention period: No
 - Encrypted at rest: Not applicable (Red Lotus runs no storage)
 - Encrypted in transit: Yes. HTTPS through request templates, pinned to the
   account's own domain. The API key is a secure installation parameter.
